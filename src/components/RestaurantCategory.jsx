@@ -14,7 +14,7 @@ const RestaurantCategory = ({props, showItems, setVisIndex, hideItemList}) => {
             <span>{showItems ? '⬆️' : '⬇️'}</span>
             </div>
             <div>
-                {showItems ? <ItemList props={itemCards} /> : ''}
+                {showItems ? <ItemList props={itemCards} isRemoveDisabled={true}/> : ''}
             </div>
         </div>
     )

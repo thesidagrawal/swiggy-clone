@@ -37,7 +37,7 @@ const Header = () => {
                     <li className='px-4'><Link to='/groceries'>Groceries</Link></li>
                     <li className='px-4'><Link to='/about-us'>About us</Link></li>
                     <li className='px-4'><Link to='/contact-us'>Contact us</Link></li>
-                    <li className='px-4 font-bold text-xl'><Link to='/cart'>Cart ({cartItems.length} - Items)</Link></li>
+                    <li className='px-4 font-bold text-xl'><Link to='/cart'>Cart ({cartItems.reduce((total, item) => total + item.quantity, 0)} - Items)</Link></li>
                     <button className='px-4' onClick={() => {
                         btnName === 'Login' ? setBtnName("Logout") : setBtnName("Login");
                     }}>{btnName}</button>

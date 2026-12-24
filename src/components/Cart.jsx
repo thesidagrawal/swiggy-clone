@@ -16,7 +16,7 @@ const Cart = () => {
     return(
         <div className="w-6/12 m-auto">
             <button className='m-4 p-2 bg-slate-400 shadow-md rounded-xs' onClick={clearCarts}>Clear cart</button>
-            <ItemList props={cartItems} isAddDisabled={true}/>
+            <ItemList props={cartItems} isAddDisabled={false} isRemoveDisabled={false}/>
         </div>
     )
 }
