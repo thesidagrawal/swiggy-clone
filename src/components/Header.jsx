@@ -1,8 +1,9 @@
 import { useContext, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import useOnlineStatus from '../utils/useOnlineStatus';
 import UserContext from '../utils/UserContext';
 import { useSelector } from 'react-redux';
+import logo from '../namaste-food.png';
 
 const Header = () => {
 
@@ -27,7 +28,7 @@ const Header = () => {
     return(
         <div className='flex justify-between bg-blue-100 shadow-lg mb-2'>
             <div className='logo-container'>
-                <img src='./../namaste-food.png' className='w-40 cursor-pointer' onClick={goto}/>
+                <img src={logo} className='w-40 cursor-pointer' onClick={goto}/>
             </div>
             <div className='flex items-center'>
                 <ul className='flex p-4 m-4'>

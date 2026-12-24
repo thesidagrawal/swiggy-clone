@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux"
 import ItemList from "./ItemList";
 import { clearCart } from "../utils/cartSlice";
 
-export default Cart = () => {
+const Cart = () => {
 
     const cartItems = useSelector(store => store.cart.itemList);
 
@@ -15,8 +15,10 @@ export default Cart = () => {
 
     return(
         <div className="w-6/12 m-auto">
-            <button className='m-4 p-2 bg-slate-400 shadow-md rounded-sm' onClick={clearCarts}>Clear cart</button>
+            <button className='m-4 p-2 bg-slate-400 shadow-md rounded-xs' onClick={clearCarts}>Clear cart</button>
             <ItemList props={cartItems} isAddDisabled={true}/>
         </div>
     )
 }
+
+export default Cart;

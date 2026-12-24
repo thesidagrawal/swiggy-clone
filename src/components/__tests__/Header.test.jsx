@@ -1,7 +1,7 @@
 import Header from "../Header";
 import { screen, render, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom"
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router";
 import { Provider } from "react-redux";
 import appStore from './../../utils/appStore';
 

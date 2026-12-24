@@ -7,8 +7,6 @@ const RestaurantCard = (props) => {
     const {name, cuisines, avgRating, cloudinaryImageId} = resData?.info;
     const {deliveryTime} = resData?.info?.sla;
 
-    console.log(props);
-
     return(
         <div className='m-4 p-4 w-[240px] bg-slate-200 rounded-lg shadow-xl hover:bg-slate-400 hover:cursor-pointer'>
             <img className='rounded-lg' src={CDN_URL+cloudinaryImageId}/>

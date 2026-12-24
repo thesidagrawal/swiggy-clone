@@ -18,7 +18,7 @@ const useFetchRestaurantMenu = (resId) => {
     }
     useEffect(() => {
         fetchData();
-    }, [])
+    }, [resId])
 
     return resInfo;
 }

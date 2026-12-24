@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import RestaurantCard, {withPromotedLabel} from './RestaurantCard';
 import Shimmer from './Shimmer';
 import useOnlineStatus from '../utils/useOnlineStatus';
@@ -18,7 +18,12 @@ const Body = () => {
 
     useEffect(() => {
         if (json && json.data && json.data.cards) {
-            const restaurants = json.data.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants || [];
+            // Swiggy reorders its widgets often, so don't rely on a fixed card index.
+            // Collect restaurants from every grid widget and de-duplicate by id.
+            const allRestaurants = json.data.cards.flatMap(
+                (c) => c.card?.card?.gridElements?.infoWithStyle?.restaurants || []
+            );
+            const restaurants = [...new Map(allRestaurants.map((res) => [res.info.id, res])).values()];
             setListFull(restaurants);
             setFilteredRestaurants(restaurants);
         }
@@ -68,9 +73,9 @@ const Body = () => {
             }} >
                 Reset
             </button>
-            <label for='updateUsername' className='m-4 text-white'>Enter username : </label>
+            <label htmlFor='updateUsername' className='m-4 text-white'>Enter username : </label>
             <input id='updateUsername' className='border border-blue-200' 
-            value={loggedInUser} onChange={(e) => setUsername(e.target.value)}/>
+            value={loggedInUser ?? ''} onChange={(e) => setUsername(e.target.value)}/>
             </div>
         </div>
         <div className='flex flex-wrap justify-center'> 

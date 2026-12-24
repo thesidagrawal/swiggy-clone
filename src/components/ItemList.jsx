@@ -16,12 +16,12 @@ const ItemList = ({props, isAddDisabled}) => {
 
     return(
         <div>
-            {items.map((food) =>
-           <div className="border-b-2 border-gray-300 p-2 m-2 flex justify-between items-start">
+            {items.map((food, index) =>
+           <div key={food.card.info.id + '-' + index} className="border-b-2 border-gray-300 p-2 m-2 flex justify-between items-start">
            <div className="flex-1">
                <div>
                    <span className="font-bold text-lg">{food.card.info.name}</span><br/>
-                   <span className="font-semibold text-sm">{food.card.info.price != null ? '₹ ' + (food.card.info.price / 100).toFixed(2) : ''}</span>
+                   <span className="font-semibold text-sm">{(food.card.info.price ?? food.card.info.defaultPrice) != null ? '₹ ' + ((food.card.info.price ?? food.card.info.defaultPrice) / 100).toFixed(2) : ''}</span>
                </div>
                <p className="mt-2 text-sm">{food.card.info.description}</p>
            </div>
