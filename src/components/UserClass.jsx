@@ -18,7 +18,7 @@ class UserClass extends React.Component{
     }
 
     async fetchGithubUser(){
-        const user = await fetch("https://api.github.com/users/sidchiku9");
+        const user = await fetch("https://api.github.com/users/thesidagrawal");
         const userToJson = await user.json();
         console.log(userToJson)
         this.setState({
@@ -51,7 +51,7 @@ class UserClass extends React.Component{
             <img src={avatar_url} />
             <h2>Name: {name}</h2>
             <h3>Location: {location}</h3>
-            <h4>Contact:  @sidchiku9</h4>
+            <h4>Contact:  @thesidagrawal</h4>
             <UserContext.Consumer>
                 {({loggedInUser}) => <h3 className='font-extrabold'>{loggedInUser}</h3>}
             </UserContext.Consumer>
