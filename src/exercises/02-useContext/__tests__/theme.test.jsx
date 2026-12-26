@@ -60,7 +60,7 @@ describe('ThemeContext', () => {
 describe('UserContext (default value vs provider)', () => {
     it('falls back to the createContext default when there is no provider', () => {
         render(<Greeting />);
-        expect(screen.getByText('Hello, sidchiku9')).toBeInTheDocument();
+        expect(screen.getByText('Hello, thesidagrawal')).toBeInTheDocument();
     });
 
     it('uses the nearest provider', () => {

@@ -29,7 +29,7 @@ providers behave.
 | `initialTheme="dark"` | props seed provider state |
 | two sibling providers are independent | each provider is its own scope |
 | `useTheme` outside a provider throws | a `null` default plus a guard hook |
-| `Greeting` without a provider shows `sidchiku9` | the `createContext` default is used **only** when no provider exists |
+| `Greeting` without a provider shows `thesidagrawal` | the `createContext` default is used **only** when no provider exists |
 | nested `UserContext.Provider`s, inner one wins | the nearest provider wins |
 
 ## Bonus
